@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10060c">
+<meta name="description" content="GSHD APK v.9 indirme ve resmi bağlantı merkezi">
+<title>GSHD APK | Official</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --gold:#d4af37;
+ --light:#ffe8a3;
+ --wine:#4b1025;
+ --dark:#080509;
+ --metal:linear-gradient(115deg,#9b7029,#e7c66a,#fff0b8,#b58b35,#e7c66a);
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100dvh;
+ background:#080509;
+ color:#fff;
+ font-family:Montserrat,Arial,sans-serif;
+ overflow-x:hidden;
+}
+
+button,a{
+ -webkit-tap-highlight-color:transparent;
+}
+
+button{
+ font:inherit;
+ cursor:pointer;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+button:focus-visible,a:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:5px;
+}
+
+/* ARKA PLAN */
+
+.background{
+ position:fixed;
+ inset:0;
+ z-index:-3;
+ background:
+ radial-gradient(ellipse at 50% 0%,#64152f 0%,transparent 60%),
+ radial-gradient(ellipse at 100% 100%,#3c1024 0%,transparent 50%),
+ #080509;
+}
+
+.background:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:repeating-linear-gradient(
+ 125deg,
+ transparent 0px,
+ transparent 55px,
+ #d4af3709 56px,
+ transparent 57px
+ );
+}
+
+.glow{
+ position:fixed;
+ width:350px;
+ height:350px;
+ top:10%;
+ left:50%;
+ transform:translateX(-50%);
+ border-radius:50%;
+ background:#d4af3710;
+ filter:blur(80px);
+ pointer-events:none;
+ z-index:-2;
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.particle{
+ position:absolute;
+ bottom:-10px;
+ border-radius:50%;
+ background:#f5d779;
+ box-shadow:0 0 10px #ffd500;
+ animation:float linear infinite;
+}
+
+@keyframes float{
+ 0%{transform:translateY(0);opacity:0}
+ 20%{opacity:.6}
+ 80%{opacity:.3}
+ 100%{transform:translateY(-110vh);opacity:0}
+}
+
+/* SİNEMATİK INTRO */
+
+.intro{
+ position:fixed;
+ inset:0;
+ z-index:999;
+ background:radial-gradient(circle,#3b1023,#080509 70%);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ transition:opacity .8s,visibility .8s;
+}
+
+.intro.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.intro h1{
+ font-size:clamp(45px,13vw,85px);
+ letter-spacing:8px;
+ font-weight:900;
+ margin:10px;
+ background:var(--metal);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:appear 1s ease both;
+}
+
+.intro small{
+ font-size:12px;
+ color:var(--gold);
+ letter-spacing:7px;
+}
+
+.loading{
+ width:160px;
+ height:2px;
+ background:#ffffff15;
+ margin-top:30px;
+ overflow:hidden;
+}
+
+.loading:after{
+ content:"";
+ display:block;
+ height:100%;
+ background:var(--metal);
+ animation:loading 1.5s linear forwards;
+}
+
+@keyframes loading{
+ from{width:0}
+ to{width:100%}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:scale(.85)}
+ to{opacity:1;transform:scale(1)}
+}
+
+/* ANA SAYFA */
+
+.container{
+ width:min(100%,520px);
+ margin:auto;
+ padding:24px 22px 30px;
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.official{
+ font-family:Rajdhani,sans-serif;
+ color:var(--gold);
+ font-size:13px;
+ font-weight:700;
+ letter-spacing:2px;
+}
+
+.share-icon{
+ width:44px;
+ height:44px;
+ border:1px solid #d4af3740;
+ border-radius:14px;
+ background:#ffffff08;
+ color:var(--gold);
+ display:grid;
+ place-items:center;
+}
+
+svg{
+ width:23px;
+ height:23px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+/* LOGO */
+
+.profile{
+ text-align:center;
+ padding:32px 0 28px;
+ animation:rise .9s ease both;
+}
+
+.logo-ring{
+ width:148px;
+ height:148px;
+ padding:3px;
+ margin:auto;
+ border-radius:50%;
+ background:conic-gradient(
+ #5c3617,#ffe5a0,#8a6020,
+ #d4af37,#fff0b8,#5c3617
+ );
+ box-shadow:0 0 45px #d4af3730;
+}
+
+.logo{
+ width:100%;
+ height:100%;
+ border:5px solid #190a11;
+ border-radius:50%;
+ background:radial-gradient(circle,#64152f,#10060c);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.stars{
+ color:#e9c76c;
+ font-size:17px;
+ letter-spacing:4px;
+ text-shadow:0 0 12px #ffd50060;
+}
+
+.logo-text{
+ font-size:32px;
+ font-weight:900;
+ letter-spacing:-1px;
+ background:var(--metal);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.logo-year{
+ color:var(--gold);
+ font-family:Rajdhani,sans-serif;
+ font-size:13px;
+ letter-spacing:5px;
+}
+
+.profile h1{
+ font-size:36px;
+ font-weight:900;
+ margin:22px 0 8px;
+ letter-spacing:1px;
+ background:var(--metal);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+/* PARLAK SÜRÜM */
+
+.version{
+ position:relative;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:11px 22px;
+ margin:8px 0;
+ border-radius:30px;
+ background:linear-gradient(
+ 110deg,#99701e,#ffd700,
+ #fff5bd,#d4af37,#99701e
+ );
+ background-size:300% 100%;
+ color:#310c1c;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1.2px;
+ border:1px solid #ffe8a3;
+ box-shadow:0 0 25px #ffd70050;
+ animation:versionShine 3s linear infinite;
+}
+
+.version-dot{
+ width:8px;
+ height:8px;
+ background:#391023;
+ border-radius:50%;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes versionShine{
+ from{background-position:0% 50%}
+ to{background-position:300% 50%}
+}
+
+@keyframes pulse{
+ 0%,100%{opacity:1}
+ 50%{opacity:.3}
+}
+
+.description{
+ font-size:12px;
+ line-height:1.9;
+ color:#c9b7bf;
+ max-width:320px;
+ margin:15px auto 0;
+}
+
+/* BAĞLANTILAR */
+
+.links{
+ display:flex;
+ flex-direction:column;
+ gap:15px;
+}
+
+.link{
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ min-height:94px;
+ padding:18px 16px;
+ border:1px solid #d4af3755;
+ border-radius:20px;
+ background:linear-gradient(120deg,#431124,#1b0b14);
+ overflow:hidden;
+ transition:transform .25s,box-shadow .25s;
+ animation:rise .8s ease both;
+}
+
+.link:hover{
+ transform:translateY(-4px);
+ border-color:var(--gold);
+ box-shadow:0 8px 30px #d4af3725;
+}
+
+.link:active{
+ transform:scale(.97);
+}
+
+.link.primary{
+ background:var(--metal);
+ color:#310c1c;
+ border:1px solid #fff1b0;
+ box-shadow:0 6px 30px #d4af3730;
+}
+
+.primary:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+ 110deg,transparent 30%,
+ #ffffff80 48%,transparent 65%
+ );
+ transform:translateX(-120%);
+ animation:shine 4s infinite;
+ pointer-events:none;
+}
+
+@keyframes shine{
+ 0%,60%{transform:translateX(-120%)}
+ 90%,100%{transform:translateX(120%)}
+}
+
+.link-icon{
+ width:52px;
+ height:52px;
+ flex-shrink:0;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ background:#d4af3710;
+ color:var(--gold);
+ border:1px solid #d4af3730;
+}
+
+.link-icon svg{
+ width:28px;
+ height:28px;
+}
+
+.primary .link-icon{
+ background:#4b102515;
+ border-color:#4b102530;
+ color:#391023;
+}
+
+.link-info{
+ flex:1;
+ min-width:0;
+}
+
+.link-title{
+ font-size:14px;
+ font-weight:900;
+ line-height:1.5;
+}
+
+.link-description{
+ color:#c9b0bc;
+ font-size:11px;
+ margin-top:5px;
+ line-height:1.5;
+ font-weight:500;
+}
+
+.primary .link-description{
+ color:#65431f;
+ font-weight:700;
+}
+
+.arrow{
+ color:var(--gold);
+ font-size:27px;
+}
+
+.primary .arrow{
+ color:#391023;
+}
+
+.telegram{
+ animation-delay:.15s;
+}
+
+@keyframes rise{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* PAYLAŞIM */
+
+.share-section{
+ display:flex;
+ gap:10px;
+ margin-top:24px;
+}
+
+.share-btn{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ padding:14px 8px;
+ background:#ffffff05;
+ border:1px solid #d4af3735;
+ border-radius:13px;
+ color:var(--gold);
+ font-size:10px;
+ font-weight:800;
+ transition:.25s;
+}
+
+.share-btn:hover{
+ background:#d4af3715;
+}
+
+.share-btn svg{
+ width:17px;
+ height:17px;
+}
+
+/* ALT ALAN */
+
+footer{
+ margin-top:30px;
+ padding-top:24px;
+ text-align:center;
+ border-top:1px solid #d4af3725;
+}
+
+.slogan{
+ color:var(--gold);
+ font-family:Rajdhani,sans-serif;
+ font-weight:700;
+ font-size:13px;
+ letter-spacing:3px;
+}
+
+footer p{
+ font-size:10px;
+ color:#8d7983;
+ line-height:1.9;
+}
+
+#toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,100px);
+ opacity:0;
+ padding:14px 22px;
+ background:#e6c468;
+ color:#310c1c;
+ font-size:12px;
+ font-weight:800;
+ border-radius:13px;
+ max-width:90vw;
+ text-align:center;
+ z-index:1000;
+ transition:.3s;
+}
+
+#toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(min-width:768px){
+ .container{
+  padding-top:35px;
+ }
+ .profile{
+  padding-top:40px;
+ }
+}
+
+@media(max-width:360px){
+ .container{padding:18px 14px}
+ .link-title{font-size:12px}
+ .link-description{font-size:10px}
+ .link-icon{width:43px;height:43px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
+ .intro{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow"></div>
+<div id="particles"></div>
+
+<!-- AÇILIŞ -->
+
+<div class="intro" id="intro">
+ <div class="stars">★★★★★</div>
+ <h1>GSHD</h1>
+ <small>OFFICIAL</small>
+ <div class="loading"></div>
+</div>
+
+<main class="container">
+
+ <header class="topbar">
+
+  <div class="official">GSHD / OFFICIAL</div>
+
+  <button class="share-icon" onclick="shareSite()" aria-label="Paylaş">
+   <svg viewBox="0 0 24 24">
+    <circle cx="18" cy="5" r="3"/>
+    <circle cx="6" cy="12" r="3"/>
+    <circle cx="18" cy="19" r="3"/>
+    <path d="M9 10l6-4M9 14l6 4"/>
+   </svg>
+  </button>
+
+ </header>
+
+ <!-- PROFİL -->
+
+ <section class="profile">
+
+  <div class="logo-ring">
+   <div class="logo" id="logo">
+    <div class="stars">★★★★★</div>
+    <div class="logo-text">GSHD</div>
+    <div class="logo-year">1905</div>
+   </div>
+  </div>
+
+  <h1>GSHD APK</h1>
+
+  <div class="version">
+   <span class="version-dot"></span>
+   v.9 • GÜNCEL SÜRÜM
+  </div>
+
+  <p class="description">
+   Galatasaraylıların premium mobil uygulaması.
+  </p>
+
+ </section>
+
+ <!-- BAĞLANTILAR -->
+
+ <section class="links">
+
+  <!-- DİREKT APK İNDİR -->
+
+  <a class="link primary"
+   href="https://github.com/GSHDapk/GSHD/releases/download/Spor/GS.HD_v9.apk">
+
+   <div class="link-icon">
+    <svg viewBox="0 0 24 24">
+     <path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/>
+    </svg>
+   </div>
+
+   <div class="link-info">
+    <div class="link-title">
+     GSHD APK İNDİR
+    </div>
+    <div class="link-description">
+     Mobil • TV Box • Tablet
+    </div>
+   </div>
+
+   <div class="arrow">›</div>
+
+  </a>
+
+  <!-- TELEGRAM -->
+
+  <a class="link telegram"
+   href="https://t.me/+Jc8AAkQbK9EzODZk"
+   target="_blank"
+   rel="noopener noreferrer">
+
+   <div class="link-icon">
+    <svg viewBox="0 0 24 24">
+     <path d="M22 2L2 10l8 3 3 8 9-19zM10 13L22 2"/>
+    </svg>
+   </div>
+
+   <div class="link-info">
+    <div class="link-title">
+     TELEGRAM GRUBUMUZ
+    </div>
+    <div class="link-description">
+     GSHD ailesine katıl
+    </div>
+   </div>
+
+   <div class="arrow">›</div>
+
+  </a>
+
+ </section>
+
+ <!-- PAYLAŞIM -->
+
+ <section class="share-section">
+
+  <button class="share-btn" onclick="copyLink()">
+   <svg viewBox="0 0 24 24">
+    <rect x="8" y="8" width="12" height="12" rx="2"/>
+    <path d="M16 8V4H4v12h4"/>
+   </svg>
+   LİNKİ KOPYALA
+  </button>
+
+  <button class="share-btn" onclick="shareSite()">
+   <svg viewBox="0 0 24 24">
+    <path d="M12 16V3M7 8l5-5 5 5M4 13v8h16v-8"/>
+   </svg>
+   PAYLAŞ
+  </button>
+
+ </section>
+
+ <footer>
+
+  <div class="slogan">
+   TEK TUTKU • TEK AİLE
+  </div>
+
+  <p>
+   © <span id="year"></span> GSHD APK<br>
+   Galatasaray aşkıyla tasarlandı.
+  </p>
+
+ </footer>
+
+</main>
+
+<div id="toast" role="status"></div>
+
+<script>
+
+/* ===========================
+   LOGO VE SİTE ADRESİ AYARLARI
+=========================== */
+
+const CONFIG = {
+
+ // Kendi logonu buraya ekle.
+ logo: "",
+
+ // Özel domain adresin varsa yaz.
+ // Boş bırakırsan otomatik algılanır.
+ website: ""
+
+};
+
+/* LOGO */
+
+if(CONFIG.logo){
+ const img = document.createElement("img");
+ img.src = CONFIG.logo;
+ img.alt = "GSHD APK";
+
+ img.onload = ()=>{
+  document.getElementById("logo").replaceChildren(img);
+ };
+}
+
+/* AÇILIŞ */
+
+setTimeout(()=>{
+ document.getElementById("intro").classList.add("hide");
+},1600);
+
+/* YIL */
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+/* ALTIN PARÇACIKLAR */
+
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+
+ const particles = document.getElementById("particles");
+
+ for(let i=0;i<30;i++){
+
+  const p = document.createElement("span");
+  p.className = "particle";
+
+  const size = Math.random()*3+1;
+
+  p.style.width = size+"px";
+  p.style.height = size+"px";
+  p.style.left = Math.random()*100+"%";
+  p.style.animationDuration =
+   (8+Math.random()*15)+"s";
+  p.style.animationDelay =
+   (-Math.random()*20)+"s";
+
+  particles.appendChild(p);
+ }
+
+}
+
+/* SİTE ADRESİ */
+
+function getSiteUrl(){
+ return CONFIG.website ||
+ window.location.href.split("#")[0];
+}
+
+/* BİLDİRİM */
+
+let toastTimer;
+
+function showToast(message){
+
+ const toast = document.getElementById("toast");
+
+ toast.textContent = message;
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer = setTimeout(()=>{
+  toast.classList.remove("show");
+ },2500);
+
+}
+
+/* LİNK KOPYALA */
+
+async function copyLink(){
+
+ try{
+
+  await navigator.clipboard.writeText(getSiteUrl());
+
+  showToast("✓ Bağlantı kopyalandı");
+
+ }catch{
+
+  window.prompt(
+   "Bağlantıyı kopyala:",
+   getSiteUrl()
+  );
+
+ }
+
+}
+
+/* PAYLAŞ */
+
+async function shareSite(){
+
+ const data = {
+  title:"GSHD APK v.9",
+  text:"GSHD APK v.9 • Mobil, TV Box ve Tablet 💛❤️",
+  url:getSiteUrl()
+ };
+
+ if(navigator.share){
+
+  try{
+   await navigator.share(data);
+  }catch(error){
+   if(error.name !== "AbortError"){
+    copyLink();
+   }
+  }
+
+ }else{
+
+  copyLink();
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
